@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -11,6 +11,7 @@
       font-family: 'Segoe UI', sans-serif;
       background: linear-gradient(135deg, #ff9a9e, #fad0c4);
       height: 100vh;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -24,28 +25,23 @@
       max-width: 360px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
     }
 
     .photo {
-      width: 120px;
-      height: 120px;
+      width: 130px;
+      height: 130px;
       margin: 0 auto 15px;
       border-radius: 50%;
       overflow: hidden;
       box-shadow: 0 5px 15px rgba(0,0,0,0.2);
       background: #f0f0f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #777;
     }
 
     .photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
     }
 
     h1 {
@@ -64,32 +60,39 @@
       margin: 10px 0;
     }
 
-    input[type=file] {
-      margin-top: 10px;
-      padding: 8px 15px;
-      border-radius: 20px;
-      border: none;
-      background: #ffc2d1;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
     @keyframes beat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.2); }
+    }
+
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- MUSIK -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2023/02/28/audio_1a4a5f9a1b.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="card">
 
     <div class="photo">
-      <span id="placeholder">Foto Kamu 💕</span>
-      <img id="preview">
+      <!-- GANTI FOTO DISINI -->
+      <img src="https://imgur.com/a/5oPGsrc
     </div>
-
-    <input type="file" accept="image/*" onchange="loadPhoto(event)">
 
     <div class="heart">❤️</div>
 
@@ -116,22 +119,29 @@
   </div>
 
   <script>
-    function loadPhoto(event) {
-      const img = document.getElementById('preview');
-      const placeholder = document.getElementById('placeholder');
-      img.src = URL.createObjectURL(event.target.files[0]);
-      img.style.display = "block";
-      placeholder.style.display = "none";
-    }
-
-    // ambil nama dari link
+    // NAMA DARI LINK
     const params = new URLSearchParams(window.location.search);
     const nama = params.get("nama");
-
     if (nama) {
       document.getElementById("title").innerText =
         "Happy Birthday yaaa " + decodeURIComponent(nama) + " 🎉";
     }
+
+    // LOVE JATUH
+    function createLove() {
+      const love = document.createElement("div");
+      love.classList.add("falling");
+      love.innerHTML = "❤️";
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 6000);
+    }
+    setInterval(createLove, 400);
   </script>
+
 </body>
-  </html>
+</html>
